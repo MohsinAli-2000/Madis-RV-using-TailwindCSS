@@ -1,0 +1,46 @@
+/* Fonts — must precede all other rules (CSS requires @import first). */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+@import "tailwindcss";
+
+/* Tell Tailwind where to scan for class names (v4 auto-detects, but we
+   pin the HTML/JS sources explicitly so output stays predictable). */
+@source "../../**/*.html";
+@source "../js/**/*.js";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — pulled from Figma.
+   Fill these in from the Figma variables/styles as we build the first page.
+   Everything defined here becomes a Tailwind utility automatically, e.g.
+   --color-brand  -> bg-brand / text-brand / border-brand
+   --font-display -> font-display
+--------------------------------------------------------------------------- */
+@theme {
+  /* Fonts — Manrope is the project default (font-sans). */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Colors (from Figma variables) ---- */
+  --color-green: #2d4739;        /* primary brand green */
+  --color-blackish: #22201f;     /* near-black text */
+  --color-warm-white: #f5f5f1;   /* page / section background */
+  --color-beige: #d8d8cd;
+  --color-slate-blue: #546e7a;
+  --color-orange: #e67e22;       /* accent / sale */
+  --color-gray-e6: #e6e6e6;
+  --color-gray-d9: #d9d9d9;
+
+  /* ---- Type scale (from Figma text styles, all Manrope) ----
+     name → size / line-height / weight / tracking
+     H1   120/128  800  -0.05em
+     h2    64/68   800  -0.05em
+     h3    40/48   800  -0.02em
+     Listing Title 30/32 700 -0.02em
+     h5    24/32   500   0
+     h4    22/22   800   0.1em   (uppercase eyebrow)
+     h6    16/22   800   0
+     Paragraph 16/24 400  0
+     h7    14/24   800   0.1em   (uppercase label)
+     Button Text 18/22 800 -0.05em
+     Implemented per-element with text-[..]/leading-[..]/tracking-[..]. */
+}
